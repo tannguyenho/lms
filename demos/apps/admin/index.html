@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" data-app="admin">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UXF Admin · Khu quản trị Trợ giảng và Vận hành</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css"><link rel="stylesheet" href="shared/shell.css">
+<style>
+  :root{--brand:#0f766e;--brand-ink:#115e59;--brand-soft:#e6f5f3}
+  .seg{display:flex;background:#f2f4f7;border-radius:999px;padding:3px;margin:0 12px 12px}.seg button{flex:1;border:0;background:none;border-radius:999px;padding:6px 8px;font-weight:600;font-size:12.5px;color:var(--text-2)}.seg button.on{background:#fff;color:var(--brand-ink);box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><b>UXF</b> Admin</div>
+    <div class="seg" id="seg" title="Bản demo: đổi tài khoản để xem vai khác"><button data-role="ta">Trợ giảng</button><button data-role="vh">Vận hành</button></div>
+    <nav class="nav" id="nav"></nav>
+    <a class="me" href="#/ho-so" style="text-decoration:none"><div class="av" id="av"></div><div class="small"><b id="mn"></b><div class="tiny muted" id="mr"></div></div></a>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="demo-badge">Khu quản trị chung · Trợ giảng + Vận hành · <a id="l1">PA1 ↗</a> · <a id="l2">PA2 ↗</a> · <a href="#" id="rs">Làm lại</a></div>
+<script src="shared/links.js"></script><script src="shared/data.js"></script><script src="shared/core.js"></script><script src="shared/state.js"></script><script src="shared/auth.js"></script><script src="shared/admin.js"></script>
+<script>
+  document.getElementById('l1').href = LINKS.pa1hv; document.getElementById('l2').href = LINKS.pa2;
+  document.getElementById('rs').onclick = (e) => { e.preventDefault(); U.store.reset(); location.hash = ''; location.reload(); };
+  const NAV = {
+    ta: [['', 'Chung'], ['/tong-quan', '🏠 Việc hôm nay'], ['/ho-tro', '🛟 Hỗ trợ học viên'], ['/thong-bao', '🔔 Thông báo lớp'],
+      ['', 'Trong khóa'], ['/ta/buoi', '📚 Các buổi học'], ['/ta/lich-mo', '🔓 Lịch mở nội dung'], ['/ta/video', '🎬 Video và mốc'], ['/ta/nop-bai', '📥 Bảng nộp bài'], ['/ta/lich-chua-bai', '🗓️ Lịch chữa bài'], ['/canh-bao', '⚠️ Cảnh báo bỏ học']],
+    vh: [['', 'Chung'], ['/tong-quan', '🏠 Tổng quan'], ['/ho-tro', '🛟 Hỗ trợ học viên'], ['/thong-bao', '🔔 Thông báo lớp'],
+      ['', 'Khóa và lớp'], ['/vh/khoa-lop', '🏫 Khóa, lớp, gán vai'], ['/vh/ghi-danh', '💳 Thanh toán, ghi danh'], ['/vh/han-xem', '⏳ Hạn xem video'], ['/vh/uu-dai', '🎁 Ưu đãi giới thiệu'],
+      ['', 'Theo dõi'], ['/canh-bao', '⚠️ Cảnh báo bỏ học'], ['/vh/canh-bao', '🎚️ Ngưỡng cảnh báo'], ['', 'Bảo mật'], ['/vh/bao-mat', '🔐 Bảo mật nội dung'], ['/vh/nhat-ky', '🧾 Nhật ký truy cập']],
+  };
+  const ACC = [{ label: 'Trợ giảng Lê Thu Hà', email: 'ha.le@uxf.vn', role: 'ta', roleName: 'Trợ giảng', twofa: true }, { label: 'Vận hành Ngô Bảo Ngọc', email: 'ngoc.ngo@uxf.vn', role: 'vh', roleName: 'Vận hành', twofa: true }];
+  Auth.gate({ brand: 'Admin', accounts: ACC, onLogin: (acc, fresh) => {
+    if (fresh) location.hash = '/tong-quan';
+    document.getElementById('av').textContent = acc.role === 'ta' ? 'TH' : 'BN';
+    document.getElementById('mn').textContent = acc.label.replace(/^\S+ \S+ /, '').replace(/^(Trợ giảng|Vận hành) /, '');
+    document.getElementById('mr').textContent = acc.roleName + ' · Hồ sơ';
+    document.querySelectorAll('#seg button').forEach((b) => {
+      b.classList.toggle('on', b.dataset.role === acc.role);
+      b.onclick = () => { if (b.dataset.role === acc.role) return;
+        if (confirm('Bản demo: đăng xuất và đăng nhập bằng tài khoản ' + (b.dataset.role === 'ta' ? 'Trợ giảng' : 'Vận hành') + '?')) { U.store.set('auth', ACC.find((a) => a.role === b.dataset.role)); location.hash = '/tong-quan'; location.reload(); } };
+    });
+    U.router(Admin.routes, document.getElementById('main'), (h) => {
+      const r = acc.role;
+      if ((h.startsWith('/ta/') && r !== 'ta') || (h.startsWith('/vh/') && r !== 'vh')) { U.toast('Trang này thuộc vai khác'); location.hash = '/tong-quan'; return; }
+      document.getElementById('nav').innerHTML = NAV[r].map(([p, l]) => p ? `<a href="#${p}" class="${h === p || (p !== '/tong-quan' && h.startsWith(p + '/')) ? 'on' : ''}">${l}</a>` : `<div class="sec">${l}</div>`).join('');
+    });
+  } });
+</script>
+</body>
+</html>
