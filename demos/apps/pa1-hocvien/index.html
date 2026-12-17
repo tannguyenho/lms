@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" data-app="pa1-hocvien">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UXF Learn · App học viên (Phương án 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css"><link rel="stylesheet" href="shared/shell.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><b>UXF</b> Learn</div>
+    <nav class="nav" id="nav">
+      <a href="#/trang-chu" data-r="/trang-chu">🏠 Trang chủ</a>
+      <a href="#/lo-trinh" data-r="/lo-trinh /buoi">🗺️ Lộ trình và buổi học</a>
+      <a href="#/tim-kiem" data-r="/tim-kiem">🔎 Tìm trong bài giảng</a>
+      <a href="#/bai-tap" data-r="/bai-tap">📝 Bài tập</a>
+      <a href="#/chung-chi" data-r="/chung-chi">🎓 Tốt nghiệp và chứng chỉ</a>
+      <a href="#/thong-bao" data-r="/thong-bao">🔔 Thông báo</a>
+      <div class="sec">Lớp đang học</div>
+      <a href="#/trang-chu" style="font-weight:500">UX Foundation K12</a>
+    </nav>
+    <div class="me"><div class="av">MA</div><div class="small"><b>Nguyễn Minh Anh</b><div class="tiny muted">Học viên</div></div></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="demo-badge">Phương án 1 · App học viên · <a id="l1">App C-level ↗</a> · <a id="l2">Phương án 2 ↗</a> · <a href="#" id="rs">Làm lại</a></div>
+<script src="shared/links.js"></script><script src="shared/data.js"></script><script src="shared/core.js"></script><script src="shared/learner.js"></script>
+<script>
+  document.getElementById('l1').href = LINKS.pa1cl; document.getElementById('l2').href = LINKS.pa2;
+  document.getElementById('rs').onclick = (e) => { e.preventDefault(); U.store.reset(); location.hash = '/trang-chu'; location.reload(); };
+  U.router(Learner.routes(), document.getElementById('main'), (h) => {
+    document.querySelectorAll('#nav [data-r]').forEach((a) => a.classList.toggle('on', a.dataset.r.split(' ').some((p) => h.startsWith(p))));
+  });
+</script>
+</body>
+</html>

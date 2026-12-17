@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" data-app="pa1-clevel">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UXF Insight · Dashboard C-level (Phương án 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css"><link rel="stylesheet" href="shared/shell.css">
+<style>.side{background:#0f172a;border-color:#0f172a}.nav a{color:#c7cede}.nav a:hover{background:#1e293b}.nav a.on{background:#1e3a8a;color:#fff}.logo{color:#fff}.me{border-color:#1e293b;color:#e5e7eb}.nav .sec{color:#7c869a}</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><b>UXF</b> Insight</div>
+    <nav class="nav" id="nav">
+      <a href="#/tong-quan" data-r="/tong-quan">📊 Tổng quan</a>
+      <div class="sec">Trước khóa</div>
+      <a href="#/tuyen-sinh" data-r="/tuyen-sinh">📈 Tuyển sinh</a>
+      <div class="sec">Trong khóa</div>
+      <a href="#/lop" data-r="/lop">🏫 Tình trạng lớp học</a>
+      <a href="#/canh-bao" data-r="/canh-bao">⚠️ Cảnh báo bỏ học</a>
+      <a href="#/phan-hoi" data-r="/phan-hoi">💬 Phản hồi học viên</a>
+      <div class="sec">Sau khóa</div>
+      <a href="#/ket-qua" data-r="/ket-qua">🎓 Kết quả cuối khóa</a>
+    </nav>
+    <div class="me"><div class="av">CV</div><div class="small"><b>Chu Văn An</b><div class="tiny" style="opacity:.7">C-level · chỉ xem</div></div></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="demo-badge">Phương án 1 · App C-level · <a id="l1">App học viên ↗</a> · <a id="l2">Phương án 2 ↗</a></div>
+<script src="shared/links.js"></script><script src="shared/data.js"></script><script src="shared/core.js"></script><script src="shared/clevel.js"></script>
+<script>
+  document.getElementById('l1').href = LINKS.pa1hv; document.getElementById('l2').href = LINKS.pa2;
+  U.router(CLevel.routes, document.getElementById('main'), (h) => {
+    document.querySelectorAll('#nav [data-r]').forEach((a) => a.classList.toggle('on', h.startsWith(a.dataset.r)));
+  });
+</script>
+</body>
+</html>

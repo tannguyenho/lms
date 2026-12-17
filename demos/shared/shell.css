@@ -1,0 +1,11 @@
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;padding:0 8px 14px}
+.logo b{background:var(--brand);color:#fff;border-radius:8px;padding:3px 7px;font-size:13px}
+.nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:var(--text-2);text-decoration:none;font-weight:600;font-size:14px}
+.nav a:hover{background:#f2f4f7} .nav a.on{background:var(--brand-soft);color:var(--brand-ink)}
+.nav .sec{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;padding:14px 10px 4px}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid var(--line)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+main{padding:26px 32px 80px;max-width:1240px}
+@media (max-width:860px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:8px}.side .me,.side .sec{display:none}.logo{padding:6px}main{padding:16px 14px 80px}}

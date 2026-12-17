@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" data-app="pa2">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UXF Learn · Một app cho học viên và giảng viên (Phương án 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  :root{--brand:#6d3fe0;--brand-ink:#4f22c2;--brand-soft:#f1ebff}
+  .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  .top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 20px}
+  .logo{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center}.logo b{background:var(--brand);color:#fff;border-radius:8px;padding:3px 7px;font-size:13px}
+  .tn{display:flex;gap:2px;flex:1}.tn a{padding:8px 12px;border-radius:8px;color:var(--text-2);text-decoration:none;font-weight:600;font-size:14px}.tn a.on{background:var(--brand-soft);color:var(--brand-ink)}
+  .seg{display:flex;background:#f2f4f7;border-radius:999px;padding:3px}.seg button{border:0;background:none;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--text-2)}.seg button.on{background:#fff;color:var(--brand-ink);box-shadow:var(--shadow)}
+  main{max-width:1180px;margin:0 auto;padding:22px 20px 100px}
+  .bt{display:none}
+  .hero-search{background:linear-gradient(135deg,#6d3fe0,#2f5bea);color:#fff;border-radius:14px;padding:20px;margin-bottom:18px}
+  .hero-search input{border:0;padding:12px 14px;font-size:16px;margin-top:10px}
+  @media (max-width:860px){
+    .tn{display:none}.top .in{padding:10px 14px}main{padding:14px 14px 90px}
+    .bt{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    .bt a{flex:1;text-align:center;font-size:11px;color:var(--text-2);text-decoration:none;font-weight:600;display:flex;flex-direction:column;gap:2px;align-items:center}.bt a span{font-size:20px}.bt a.on{color:var(--brand)}
+    .demo-badge{bottom:70px}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo"><b>UXF</b> Learn</div>
+  <nav class="tn" id="tn"></nav>
+  <div class="seg" id="seg"><button data-role="hv">Học viên</button><button data-role="gv">Giảng viên</button></div>
+</div></header>
+<main id="main"></main>
+<nav class="bt" id="bt"></nav>
+<div class="demo-badge">Phương án 2 · Một app · <a id="l1">Phương án 1 ↗</a> · <a href="#" id="rs">Làm lại</a></div>
+<script src="shared/links.js"></script><script src="shared/data.js"></script><script src="shared/core.js"></script>
+<script src="shared/learner.js"></script><script src="shared/instructor.js"></script>
+<script>
+  document.getElementById('l1').href = LINKS.pa1hv;
+  document.getElementById('rs').onclick = (e) => { e.preventDefault(); U.store.reset(); location.hash = '/trang-chu'; location.reload(); };
+  const NAV = {
+    hv: [['/trang-chu', '🏠', 'Hôm nay'], ['/lo-trinh', '🗺️', 'Lộ trình', '/buoi'], ['/tim-kiem', '🔎', 'Tìm'], ['/bai-tap', '📝', 'Bài tập'], ['/chung-chi', '🎓', 'Chứng chỉ']],
+    gv: [['/gv', '🏫', 'Lớp của tôi'], ['/gv/duyet-moc', '🎬', 'Duyệt mốc'], ['/gv/nop-bai', '📥', 'Nộp bài'], ['/gv/bao-cao', '📊', 'Báo cáo'], ['/gv/kho-game', '🎮', 'Kho game'], ['/gv/tieu-chi', '🎓', 'Tốt nghiệp']],
+  };
+  function home(el) {
+    el.innerHTML = `<div class="hero-search"><div style="font-weight:700;font-size:18px">Tìm lại một ý trong bài giảng</div>
+      <div class="small" style="opacity:.85">Gõ từ khóa, mở video đúng giây có ý đó</div><input id="hs" placeholder="VD: case study bệnh viện, điểm đau…"></div><div id="hm"></div>`;
+    el.querySelector('#hs').onkeydown = (e) => { if (e.key === 'Enter') { sessionStorage.q = e.target.value; location.hash = '/tim-kiem'; } };
+    Learner.home(el.querySelector('#hm'));
+  }
+  function search(el) { Learner.search(el); if (sessionStorage.q) { const i = el.querySelector('#q'); i.value = sessionStorage.q; delete sessionStorage.q; i.dispatchEvent(new Event('input')); } }
+  const routes = Learner.routes(home).map((r) => r.path === '/tim-kiem' ? { ...r, render: search } : r).concat(Instructor.routes);
+  const role = (h) => (h.startsWith('/gv') ? 'gv' : 'hv');
+  function navHtml(r, h) { return NAV[r].map(([p, i, l, alt]) => { const on = p === '/gv' ? h === '/gv' : h.startsWith(p) || (alt && h.startsWith(alt)); return `<a href="#${p}" class="${on ? 'on' : ''}"><span>${i}</span> ${l}</a>`; }).join(''); }
+  document.querySelectorAll('#seg button').forEach((b) => (b.onclick = () => (location.hash = b.dataset.role === 'gv' ? '/gv' : '/trang-chu')));
+  U.router(routes, document.getElementById('main'), (h) => {
+    const r = role(h);
+    document.getElementById('tn').innerHTML = navHtml(r, h); document.getElementById('bt').innerHTML = navHtml(r, h);
+    document.querySelectorAll('#seg button').forEach((b) => b.classList.toggle('on', b.dataset.role === r));
+  });
+</script>
+</body>
+</html>
