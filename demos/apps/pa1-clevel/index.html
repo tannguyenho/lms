@@ -21,18 +21,24 @@
       <a href="#/phan-hoi" data-r="/phan-hoi">💬 Phản hồi học viên</a>
       <div class="sec">Sau khóa</div>
       <a href="#/ket-qua" data-r="/ket-qua">🎓 Kết quả cuối khóa</a>
+      <div class="sec">Tài khoản</div>
+      <a href="#/thong-bao" data-r="/thong-bao">🔔 Thông báo <span id="nb"></span></a>
     </nav>
-    <div class="me"><div class="av">CV</div><div class="small"><b>Chu Văn An</b><div class="tiny" style="opacity:.7">C-level · chỉ xem</div></div></div>
+    <a class="me" href="#/ho-so" style="text-decoration:none"><div class="av">CV</div><div class="small"><b>Chu Văn An</b><div class="tiny" style="opacity:.7">C-level · Hồ sơ</div></div></a>
   </aside>
   <main id="main"></main>
 </div>
 <div class="demo-badge">Phương án 1 · App C-level · <a id="l1">App học viên ↗</a> · <a id="l2">Phương án 2 ↗</a></div>
-<script src="shared/links.js"></script><script src="shared/data.js"></script><script src="shared/core.js"></script><script src="shared/clevel.js"></script>
+<script src="shared/links.js"></script><script src="shared/data.js"></script><script src="shared/core.js"></script><script src="shared/state.js"></script><script src="shared/auth.js"></script><script src="shared/clevel.js"></script>
 <script>
   document.getElementById('l1').href = LINKS.pa1hv; document.getElementById('l2').href = LINKS.pa2;
-  U.router(CLevel.routes, document.getElementById('main'), (h) => {
-    document.querySelectorAll('#nav [data-r]').forEach((a) => a.classList.toggle('on', h.startsWith(a.dataset.r)));
-  });
+  Auth.gate({ brand: 'Insight', accounts: [{ label: 'C-level Văn An', email: 'an.chu@uxf.vn', role: 'cl', roleName: 'C-level', twofa: true }], onLogin: () =>
+    U.router(CLevel.routes, document.getElementById('main'), (h) => {
+      document.querySelectorAll('#nav [data-r]').forEach((a) => a.classList.toggle('on', h.startsWith(a.dataset.r)));
+      const n = CLevel.unread(); document.getElementById('nb').innerHTML = n ? `<span class="chip crit">${n}</span>` : '';
+    }) });
+  document.querySelector('.demo-badge').insertAdjacentHTML('beforeend', ' · <a href="#" id="rs">Làm lại</a>');
+  document.getElementById('rs').onclick = (e) => { e.preventDefault(); U.store.reset(); location.hash = ''; location.reload(); };
 </script>
 </body>
 </html>

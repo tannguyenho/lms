@@ -52,7 +52,7 @@
         if (m) {
           const params = {}; keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])));
           if (window.__cleanup) { window.__cleanup(); window.__cleanup = null; }
-          el.innerHTML = ''; r.render(el, params); bindTips(el); onChange && onChange(h); window.scrollTo(0, 0); return;
+          document.querySelectorAll('.modal-bg').forEach((n) => n.remove()); el.innerHTML = ''; r.render(el, params); bindTips(el); onChange && onChange(h); window.scrollTo(0, 0); return;
         }
       }
       location.hash = routes[0].path;
